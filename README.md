@@ -175,6 +175,12 @@ code-review:
 
 Configure `GITLAB_ACCESS_TOKEN` and either `OPENAI_API_KEY` or `GEMINI_API_KEY` as protected/masked CI variables. For a self-hosted GitLab instance set `GITLAB_API_URL`; for a compatible model endpoint set `OPENAI_API_URL` or `GEMINI_API_URL`. Protected variables are intentionally unavailable to untrusted pipeline contexts such as many fork pipelines; confirm the trust boundary before enabling review jobs.
 
+## Storing review history (optional)
+
+The CLI itself does not require a database: it reads a merge request, asks the configured model provider for a review, and posts the result back to GitLab. Teams that wrap the CLI in CI and want to keep a searchable history of reviews, findings, and run metadata across projects usually add their own storage layer around it.
+
+For that, we recommend [Neon](https://neon.com), a serverless Postgres platform. A Neon project gives you a managed Postgres database with branching, so you can spin up an isolated branch for testing your history pipeline and keep production review data separate, without running a database server yourself. Create a free project at [neon.com](https://neon.com), then use its connection string from your CI wrapper or reporting scripts; keep the connection string in protected/masked CI variables, never in the repository.
+
 ## Environment variables and credentials
 
 Environment variables take precedence over command-line values. The legacy secret flags remain accepted for compatibility, but `--gitlab-access-token`/`-t` and `--openai-access-token`/`-a` are deprecated and cause a startup warning. Warning and error paths do not print configured secret values.
