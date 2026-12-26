@@ -284,6 +284,10 @@ The OpenAI integration now uses the modern provider implementation and configura
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the development workflow and [`SECURITY.md`](SECURITY.md) for private vulnerability reporting.
 
+## Sponsor
+
+If review-code-ai helps your workflow, you can support its maintenance through [GitHub Sponsors](https://github.com/sponsors/hataiit9x).
+
 ## License
 
 MIT. See [`LICENSE`](LICENSE).
